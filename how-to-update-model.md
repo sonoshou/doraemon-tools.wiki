@@ -32,3 +32,20 @@ $ ./vendor/bundle/bin/jupyter notebook
 $ scp script/data/item_corpus.tsv [サーバ名]:/home/ec2-user
 $ scp notebooks/model/item_model.h5 [サーバ名]:/home/ec2-user
 ```
+
+### 6. Flask配下にデータを設置
+
+```
+ssh [サーバ名]
+```
+
+```
+# cp ~/item_corpus.tsv /var/www/doraemon-tools/flask/data/v1/item_corpus.tsv
+# cp ~/item_model.h5 /var/www/doraemon-tools/flask/model/item_model.h5
+```
+
+### 7. apacheの再起動
+
+```
+# service httpd restart
+```
